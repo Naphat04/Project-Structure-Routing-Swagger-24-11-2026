@@ -1,14 +1,17 @@
-const products = [{
-    id: 1,
-    nameofProduct: "banana",
-    price: 1000
-}];
+const productRepository = require('../repositories/productRepository');
 
 exports.fetcProducts = () => {
-    return products;
+    return productRepository.findAll();
 };
 
 exports.createProduct = (product) => {
-    products.push(product);
-    return product;
+    return productRepository.create(product);
+};
+
+exports.updateProducts = (id, product) => {
+    return productRepository.update(id, product);
+};
+
+exports.deleteProduct = (id) => {
+    return productRepository.remove(id);
 }

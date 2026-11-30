@@ -1,6 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const userController = require('../controllers/userController');
+const { validateUser } = require('../validators/userValidator') ;
+const { validateId } = require('../validators/idValidator');
 
 /**
  * @openapi
@@ -27,9 +29,6 @@ router.get('/users', userController.getAllUsers);
  *           schema:
  *             type: object
  *             properties:
- *               id:
- *                 type: integer
- *                 example: 11
  *               name:
  *                 type: string
  *                 example: Somchai
@@ -39,7 +38,71 @@ router.get('/users', userController.getAllUsers);
  *     responses:
  *       201:
  *         description: สร้างสำเร็จ
+ *       400:
+ *         description: สร้างไม่สำเร็จ     
  */
-router.post('/users', userController.createUser);
+router.post('/users',validateUser,  userController.createUser);
 
+/**
+ * @openapi
+ * /api/users/{id}:
+ *   put:
+ *     tags: [Users]
+ *     summary: แก้ไข user
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         example: 9
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               name:
+ *                 type: string
+ *                 example: Lewi
+ *               email:
+ *                 type: string
+ *                 example: lewi@gmail.com
+ *     responses:
+ *       200:
+ *         description: แก้ไขสำเร็จ
+ *       404:
+ *         description: ไม่พบ user
+ *       400: 
+ *         description: ข้อมูลไม่ถูกต้อง
+ *             
+ */
+router.put('/users/:id', validateId, validateUser, userController.updateUser);
+
+
+/**
+ * @openapi
+ * /api/users/{id}:
+ *   delete:
+ *     tags: [Users]
+ *     summary: ลบ user
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         example: 11
+ *     responses:
+ *       204:
+ *         description: ลบสำเร็จ
+ *       404:
+ *         description: ไม่พบ user
+ *       400:
+ *         description: id ไม่ถูกต้อง 
+ */
+
+
+router.delete('/users/:id', validateId, userController.deleteUser);
 module.exports = router;

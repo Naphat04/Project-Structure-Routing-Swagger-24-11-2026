@@ -1,14 +1,17 @@
-const users = [{
-    id: 10,
-    name: 'Naphat',
-    email: 'Naphat@gmail.com'
-}];
+const userRepository = require('../repositories/userRepository');
 
 exports.fetcUsers = () => {
-    return users;
+    return userRepository.findAll();
 };
 
 exports.addUser = (user) => {
-    users.push(user);
-    return user;
+    return userRepository.create(user);
+};
+
+exports.updateUser = (id, user) => {
+    return userRepository.update(id, user);
+};
+
+exports.deleteUser = (id) => {
+    return userRepository.remove(id);
 };

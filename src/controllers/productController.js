@@ -1,11 +1,32 @@
 const productService = require('../services/productService');
+const AppError = require('../utils/AppError');
 
-exports.getAllProduct = (req, res) => {
-    const product = productService.fetcProducts();
+exports.getAllProduct = async (req, res) => {
+    const product = await productService.fetcProducts();
     res.status(200).json(product);
 };
 
-exports.createProduct = (req, res) => {
-    const newProduct = productService.createProduct(req.body);
-    res.status(200).json(newProduct);
+exports.createProduct = async (req, res) => {
+    const newProduct = await productService.createProduct(req.body);
+    res.status(201).json(newProduct);
+};
+
+exports.updateProducts = async (req, res) => {
+    const id = Number(req.params.id);
+    const product = await productService.updateProducts(id, req.body);
+
+    if(!product) {
+         throw new AppError(404, 'ไม่พบ product');
+    }
+    res.status(200).json(product);
+};
+
+exports.deleteProduct = async (req, res) => {
+    const id = Number(req.params.id);
+    const deleted = await productService.deleteProduct(id);
+
+    if(!deleted) {
+         throw new AppError(404, 'ไม่พบ product');
+    }
+    res.status(204).send();
 };

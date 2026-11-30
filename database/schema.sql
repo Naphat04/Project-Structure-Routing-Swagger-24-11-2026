@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS products (
+  id       SERIAL PRIMARY KEY,
+  sku      VARCHAR(30)   NOT NULL UNIQUE,
+  name     VARCHAR(100)  NOT NULL,
+  category VARCHAR(50)   NOT NULL,
+  status   VARCHAR(20)   NOT NULL DEFAULT 'active',
+  price    NUMERIC(10,2) NOT NULL CHECK (price >= 0)
+);
+CREATE TABLE IF NOT EXISTS users (
+  id    SERIAL PRIMARY KEY,
+  name  VARCHAR(100) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE
+);

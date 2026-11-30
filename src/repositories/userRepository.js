@@ -26,3 +26,7 @@ exports.remove = async (id) => {
     return result.rowCount > 0;
 };
 
+exports.findByEmail = async (email) => {
+    const result = await db.query('SELECT id FROM users WHERE LOWER(email) = LOWER($1) ', [email]);
+    return result.rows[0];
+}

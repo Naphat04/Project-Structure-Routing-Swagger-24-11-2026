@@ -39,7 +39,9 @@ router.get('/users', userController.getAllUsers);
  *       201:
  *         description: สร้างสำเร็จ
  *       400:
- *         description: สร้างไม่สำเร็จ     
+ *         description: สร้างไม่สำเร็จ
+ *       409:
+ *         description: email ซ้ำ  
  */
 router.post('/users',validateUser,  userController.createUser);
 
@@ -76,6 +78,8 @@ router.post('/users',validateUser,  userController.createUser);
  *         description: ไม่พบ user
  *       400: 
  *         description: ข้อมูลไม่ถูกต้อง
+ *       409:
+ *         description: email ซ้ำ
  *             
  */
 router.put('/users/:id', validateId, validateUser, userController.updateUser);

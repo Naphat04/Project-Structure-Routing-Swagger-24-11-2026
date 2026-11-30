@@ -49,6 +49,8 @@ router.get('/products', productController.getAllProduct);
  *         description: สร้างสำเร็จ
  *       400:
  *         description: ข้อมูลไม่ถูกต้อง
+ *       409:
+ *         description: sku ซ้ำ
  */
 router.post('/products/create', validateProduct, productController.createProduct);
 
@@ -94,6 +96,8 @@ router.post('/products/create', validateProduct, productController.createProduct
  *         description: ข้อมูลไม่ถูกต้อง
  *       404:
  *         description: ไม่พบ product
+ *       409:
+ *         description: sku ซ้ำ
  * 
  */
 router.put('/products/:id', validateId, validateProduct, productController.updateProducts);

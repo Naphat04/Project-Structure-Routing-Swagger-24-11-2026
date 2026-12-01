@@ -10,6 +10,6 @@
 3) แล้วก็ config ไฟล์ .env อิงค์ตาม docker-compose.yml / .env.example
 4) เปิดฐานข้อมูล docker compose up -d
 5) แล้วก็ทำการ insert data จาก folder database ได้เลย
-ุ6) npm run dev  
+6) npm run dev  
 
 ## /api-docs สำหรับเปิด document ของ api ทุกเส้นในโปรเจค 

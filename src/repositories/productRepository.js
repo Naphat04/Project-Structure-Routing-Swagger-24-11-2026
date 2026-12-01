@@ -8,7 +8,7 @@ const FILTER_WHERE = `
 
 const SORT_COLUMNS = { id: 'id', sku: 'sku', name: 'name', price: 'price' };
 
-const filterValues = ({ search, category, status }) => [`%${search}%`, category, status ];
+const filterValues = ({ search, category, status }) => [`%${search.replace(/[\\%_]/g, '\\$&')}%`, category, status];
 
 
 exports.findAll = async (limit, offset, filters) => {
@@ -56,3 +56,10 @@ exports.findBySku = async (sku) => {
     return result.rows[0];
 };
 
+exports.findByIds = async (ids) => {
+    const result = await db.query(
+        'SELECT id, sku, name, price, status FROM products WHERE id = ANY($1::int[])',
+        [ids]
+    );
+    return result.rows;
+};

@@ -1,8 +1,16 @@
 const db = require('../config/db');
 
-exports.findAll = async () => {
-    const result = await db.query('SELECT id, name, email FROM users ORDER BY id');
+exports.findAll = async (limit, offset) => {
+    const result = await db.query(
+        'SELECT id, name, email FROM users ORDER BY id LIMIT $1 OFFSET $2',
+        [limit, offset]
+    );
     return result.rows;
+};
+
+exports.count = async () => {
+    const result = await db.query('SELECT COUNT(*)::int AS total FROM users');
+    return result.rows[0].total;
 };
 
 exports.create = async ({ name, email}) => {

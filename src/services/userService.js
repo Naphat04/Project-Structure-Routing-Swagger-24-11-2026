@@ -1,8 +1,15 @@
 const AppError = require('../utils/AppError');
 const userRepository = require('../repositories/userRepository');
 
-exports.fetcUsers = () => {
-    return userRepository.findAll();
+exports.fetcUsers = async ({ page, limit }) => {
+    const offset = (page - 1) * limit;
+    const data = await userRepository.findAll(limit, offset);
+    const total = await userRepository.count();
+
+    return {
+        data,
+        pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
+    };
 };
 
 exports.addUser = async (user) => {

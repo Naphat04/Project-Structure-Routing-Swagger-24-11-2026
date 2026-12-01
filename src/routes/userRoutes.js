@@ -3,6 +3,7 @@ const router = express.Router();
 const userController = require('../controllers/userController');
 const { validateUser } = require('../validators/userValidator') ;
 const { validateId } = require('../validators/idValidator');
+const { validatePagination } = require('../validators/paginationValidator');
 
 /**
  * @openapi
@@ -10,11 +11,24 @@ const { validateId } = require('../validators/idValidator');
  *   get:
  *     tags: [Users]
  *     summary: ดึง user ทั้งหมด
+ *     parameters:
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: integer
+ *           default: 1
+ *       - in: query
+ *         name: limit
+ *         schema:
+ *           type: integer
+ *           default: 10
  *     responses:
  *       200:
  *         description: สำเร็จ
+ *       400:
+ *         description: ข้อมูลไม่ถูกต้อง
  */
-router.get('/users', userController.getAllUsers);
+router.get('/users', validatePagination, userController.getAllUsers);
 
 /**
  * @openapi

@@ -3,18 +3,64 @@ const router = express.Router();
 const productController = require('../controllers/productController');
 const { validateProduct } = require('../validators/productValidator');
 const { validateId } = require('../validators/idValidator');
+const { validatePagination } = require('../validators/paginationValidator');
+const { validateSearch } = require('../validators/searchValidator');
+const { validateFilter } = require('../validators/filterValidator');
+const { validateSort } = require('../validators/sortValidator');
 
-/** 
- *  @openapi
- *  /api/products:
- *      get:
- *        tags: [products]
- *        summary: ดึง product ทั้งหมด
- *        responses: 
- *           200:
- *               description: สำเร็จ
+
+/**
+ * @openapi
+ * /api/products:
+ *   get:
+ *     tags: [products]
+ *     summary: ดึง product ทั้งหมด
+ *     parameters:
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: integer
+ *           default: 1
+ *       - in: query
+ *         name: limit
+ *         schema:
+ *           type: integer
+ *           default: 10
+ *       - in: query
+ *         name: search
+ *         description: ค้นจากชื่อหรือ sku
+ *         schema:
+ *           type: string
+ *       - in: query
+ *         name: category
+ *         description: เช่น fruit, drink, snack, vegetable
+ *         schema:
+ *           type: string
+ *       - in: query
+ *         name: status
+ *         schema:
+ *           type: string
+ *           enum: [active, inactive]
+ *       - in: query
+ *         name: sortBy
+ *         schema:
+ *           type: string
+ *           enum: [id, sku, name, price]
+ *           default: id
+ *       - in: query
+ *         name: order
+ *         schema:
+ *           type: string
+ *           enum: [asc, desc]
+ *           default: asc
+ *     responses:
+ *       200:
+ *         description: สำเร็จ
+ *       400:
+ *         description: ข้อมูลไม่ถูกต้อง
  */
-router.get('/products', productController.getAllProduct);
+router.get('/products', validatePagination, validateSearch, validateFilter, validateSort, productController.getAllProduct);
+
 
 /**
  * @openapi

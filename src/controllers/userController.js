@@ -2,8 +2,8 @@ const userService = require('../services/userService');
 const AppError = require('../utils/AppError');
 
 exports.getAllUsers = async (req, res) => {
-    const users = await userService.fetcUsers();
-    res.status(200).json(users);
+    const result = await userService.fetcUsers(res.locals.pagination);
+    res.status(200).json(result);
 };
 
 exports.createUser = async (req, res) => {

@@ -1,8 +1,33 @@
 const db = require('../config/db');
 
-exports.findAll = async () => {
-    const result = await db.query('SELECT id, sku, name, category, status, price FROM products ORDER BY id ');
+const FILTER_WHERE = `
+    WHERE (name ILIKE $1 OR sku ILIKE $1)
+    AND ($2::text = '' OR LOWER(category) = LOWER($2))
+    AND ($3::text = '' OR status = $3) 
+`;
+
+const SORT_COLUMNS = { id: 'id', sku: 'sku', name: 'name', price: 'price' };
+
+const filterValues = ({ search, category, status }) => [`%${search}%`, category, status ];
+
+
+exports.findAll = async (limit, offset, filters) => {
+    const column = SORT_COLUMNS[filters.sortBy] || 'id';
+    const direction = filters.order === 'desc' ? 'DESC' : 'ASC';
+
+    const result = await db.query
+    (`SELECT id, sku, name, category, status, price FROM products ${FILTER_WHERE} ORDER BY ${column} ${direction}, id LIMIT $4 OFFSET $5`, 
+        [...filterValues(filters), limit, offset]
+    );
     return result.rows;
+};
+
+exports.count = async (filters) => {
+    const result = await db.query(
+        `SELECT COUNT(*)::int AS total FROM products ${FILTER_WHERE}`,
+        filterValues(filters)
+    );
+    return result.rows[0].total;
 };
 
 exports.create = async({sku, name, category, status, price}) => {
@@ -30,3 +55,4 @@ exports.findBySku = async (sku) => {
     const result = await db.query('SELECT id FROM products WHERE sku = $1', [sku]);
     return result.rows[0];
 };
+

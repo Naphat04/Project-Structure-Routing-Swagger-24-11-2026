@@ -2,8 +2,13 @@ const productService = require('../services/productService');
 const AppError = require('../utils/AppError');
 
 exports.getAllProduct = async (req, res) => {
-    const product = await productService.fetcProducts();
-    res.status(200).json(product);
+    const result = await productService.fetcProducts({
+        ...res.locals.pagination,
+        ...res.locals.filter,
+        ...res.locals.sort,
+        search: res.locals.search,
+    });
+    res.status(200).json(result);
 };
 
 exports.createProduct = async (req, res) => {

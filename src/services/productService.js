@@ -1,8 +1,15 @@
 const productRepository = require('../repositories/productRepository');
 const AppError = require('../utils/AppError');
 
-exports.fetcProducts = () => {
-    return productRepository.findAll();
+exports.fetcProducts = async ({ page, limit, ...filters }) => {
+    const offset = (page - 1) * limit;
+    const data = await productRepository.findAll(limit, offset, filters);
+    const total = await productRepository.count(filters);
+
+    return {
+        data,
+        pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
+    };
 };
 
 exports.createProduct = async (product) => {
